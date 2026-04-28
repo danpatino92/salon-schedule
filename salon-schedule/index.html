@@ -110,9 +110,9 @@ const STAFF = [
 ];
 
 const SLOTS = [];
-for (let h = 10; h < 19; h++) {
+for (let h = 8; h < 21; h++) {
   for (let m = 0; m < 60; m += 30) {
-    if (h * 60 + m >= 19 * 60) break;
+    if (h * 60 + m >= 21 * 60) break;
     const ap = h >= 12 ? "PM" : "AM";
     const dh = h === 12 ? 12 : h > 12 ? h - 12 : h;
     SLOTS.push({ label: `${dh}:${m === 0 ? "00" : "30"} ${ap}`, isHour: m === 0 });
@@ -192,7 +192,7 @@ window.clickSlot = (sid,si) => {
 };
 window.doBook = () => {
   const {sid,si}=state.modal;
-  if(si+state.dur>SLOTS.length){alert('Extends past 7 PM.');return;}
+  if(si+state.dur>SLOTS.length){alert('Extends past 9 PM.');return;}
   for(let i=0;i<state.dur;i++) if(occupied(dk(),sid,si+i)){alert('Slot already booked.');return;}
   state.bookings={...state.bookings,[`${dk()}:${sid}:${si}`]:{dur:state.dur}};
   saveBookings(); state.modal=null; render();
@@ -212,7 +212,7 @@ function render() {
   const d=state.date, curDk=dk(), wd=weekDates(), SH=48, TH=SLOTS.length*SH;
 
   const hdr=`<div class="hdr">
-    <div><div class="hdr-title">Salon Schedule</div><div class="hdr-sub">10 AM – 7 PM · 7 Days</div></div>
+    <div><div class="hdr-title">Salon Schedule</div><div class="hdr-sub">8 AM – 9 PM · 7 Days</div></div>
     <div class="vtog">
       <button class="vbtn${state.view==='day'?' on':''}" onclick="setView('day')">Day</button>
       <button class="vbtn${state.view==='week'?' on':''}" onclick="setView('week')">Week</button>
