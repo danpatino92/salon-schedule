@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Salon Schedule</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, 'Segoe UI', sans-serif; background: #F8F5F0; color: #1E1612; -webkit-tap-highlight-color: transparent; }
+.hdr { background: #1E1612; padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; }
+.hdr-title { font-size: 18px; font-weight: 700; color: #F2E8D5; }
+.hdr-sub { font-size: 9px; color: #7A6450; text-transform: uppercase; letter-spacing: .1em; margin-top: 2px; }
+.vtog { display: flex; gap: 2px; background: rgba(255,255,255,.1); border-radius: 8px; padding: 3px; }
+.vbtn { padding: 5px 13px; border: none; background: transparent; color: #7A6450; font-size: 11px; font-weight: 600; cursor: pointer; border-radius: 6px; text-transform: uppercase; letter-spacing: .06em; font-family: inherit; }
+.vbtn.on { background: #F2E8D5; color: #1E1612; }
+.nav { background: white; padding: 9px 14px; display: flex; align-items: center; gap: 9px; border-bottom: 1px solid #EBE6DF; position: sticky; top: 0; z-index: 10; overflow-x: auto; }
+.arr { width: 30px; height: 30px; background: white; border: 1px solid #DDD; border-radius: 7px; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.arr:active { background: #F5F0E8; }
+.date-info { flex-shrink: 0; }
+.date-main { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.date-year { font-size: 9px; color: #999; text-transform: uppercase; letter-spacing: .07em; margin-top: 1px; }
+.week-strip { display: flex; gap: 2px; overflow-x: auto; }
+.wd { display: flex; flex-direction: column; align-items: center; padding: 4px 7px; border-radius: 7px; cursor: pointer; border: 1.5px solid transparent; flex-shrink: 0; }
+.wd:active { background: #F5F0E8; }
+.wd.cur { background: #1E1612; }
+.wd.today-d { border-color: #C07845; }
+.wdl { font-size: 8px; text-transform: uppercase; letter-spacing: .06em; color: #999; }
+.wd.cur .wdl { color: #888; }
+.wdn { font-size: 13px; font-weight: 700; color: #1E1612; margin-top: 1px; }
+.wd.cur .wdn { color: white; }
+.today-btn { padding: 5px 11px; background: white; border: 1px solid #DDD; border-radius: 7px; font-size: 10px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: .06em; flex-shrink: 0; font-family: inherit; }
+.legend { padding: 7px 18px; display: flex; gap: 14px; flex-wrap: wrap; border-top: 1px solid #EBE6DF; background: white; align-items: center; }
+.li { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #999; }
+.lb { width: 11px; height: 11px; border-radius: 3px; flex-shrink: 0; }
+.day-view { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.day-inner { display: flex; min-width: 480px; }
+.time-col { width: 52px; flex-shrink: 0; }
+.time-hdr { height: 56px; border-bottom: 1px solid #EBE6DF; border-right: 1px solid #EBE6DF; }
+.ts { height: 48px; border-right: 1px solid #EBE6DF; display: flex; align-items: flex-start; padding: 3px 4px 0; font-size: 9px; color: #AAA; font-weight: 500; }
+.ts.hr { border-bottom: 1px solid #D0C8BE; color: #888; font-size: 10px; }
+.ts.hf { border-bottom: 1px solid #EEE8E0; }
+.sc { flex: 1; min-width: 96px; border-right: 1px solid #EBE6DF; }
+.sc:last-child { border-right: none; }
+.shd { height: 56px; border-bottom: 1px solid #EBE6DF; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.sn { font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 4px; text-align: center; }
+.sr { font-size: 8px; color: #999; text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.nm-in { font-size: 11px; font-weight: 700; font-family: inherit; border: none; border-bottom: 1.5px solid #C07845; outline: none; text-align: center; background: transparent; width: 76px; color: #1E1612; }
+.sa { position: relative; }
+.slot { height: 48px; cursor: pointer; position: absolute; left: 0; right: 0; }
+.slot:active { background: rgba(0,0,0,.06); }
+.slot.hr { border-bottom: 1px solid #D0C8BE; }
+.slot.hf { border-bottom: 1px solid #EEE8E0; }
+.bk { position: absolute; left: 2px; right: 2px; border-radius: 6px; pointer-events: none; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 800; letter-spacing: .09em; color: white; text-transform: uppercase; }
+.week-view { padding: 14px 16px; }
+.wg { border: 1px solid #EBE6DF; border-radius: 10px; overflow: hidden; background: white; overflow-x: auto; }
+.wvr { display: flex; border-bottom: 1px solid #EBE6DF; min-width: 440px; }
+.wvr:last-child { border-bottom: none; }
+.wsc { width: 108px; flex-shrink: 0; padding: 9px 10px; border-right: 1px solid #EBE6DF; display: flex; align-items: center; gap: 6px; background: #FAFAF7; }
+.wdc { flex: 1; padding: 8px 4px; text-align: center; cursor: pointer; border-right: 1px solid #EBE6DF; min-width: 38px; }
+.wdc:active { background: #F5F0E8; }
+.wdc:last-child { border-right: none; }
+.whc { flex: 1; padding: 8px 4px; text-align: center; border-right: 1px solid #EBE6DF; background: #F0EBE2; min-width: 38px; }
+.whc:last-child { border-right: none; }
+.wcn { width: 108px; flex-shrink: 0; border-right: 1px solid #EBE6DF; background: #F0EBE2; padding: 8px 10px; display: flex; align-items: center; }
+.badge { display: inline-flex; width: 26px; height: 26px; border-radius: 6px; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+.ov { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 300; display: flex; align-items: flex-end; justify-content: center; }
+@media (min-width: 500px) { .ov { align-items: center; } }
+.mbox { background: white; border-radius: 18px 18px 0 0; padding: 22px 18px 32px; width: 100%; max-width: 340px; }
+@media (min-width: 500px) { .mbox { border-radius: 18px; padding: 24px 20px; } }
+.mt { font-size: 20px; font-weight: 700; margin-bottom: 3px; }
+.ms { font-size: 11px; color: #999; margin-bottom: 16px; line-height: 1.6; }
+.ml { font-size: 10px; font-weight: 700; color: #5B4B3B; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.dg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 18px; }
+.db { padding: 9px 4px; border: 1.5px solid #EBE6DF; background: white; border-radius: 8px; font-size: 12px; cursor: pointer; font-family: inherit; color: #1E1612; }
+.db:active { background: #F5F0E8; }
+.db.sel { background: #1E1612; color: #F2E8D5; border-color: #1E1612; }
+.br { display: flex; gap: 7px; }
+.bc { flex: 1; padding: 11px; background: #1E1612; color: #F2E8D5; border: none; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.bx { flex: 1; padding: 11px; background: #F5F0E8; color: #1E1612; border: none; border-radius: 10px; font-family: inherit; font-size: 13px; cursor: pointer; }
+.bd { flex: 1; padding: 11px; background: #B85C5C; color: white; border: none; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.sync { position: fixed; bottom: 12px; right: 12px; background: #1E1612; color: #F2E8D5; font-size: 11px; padding: 6px 12px; border-radius: 20px; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 200; }
+.sync.show { opacity: 1; }
+.loading { position: fixed; inset: 0; background: #F8F5F0; display: flex; align-items: center; justify-content: center; z-index: 999; font-size: 13px; color: #9B8B7B; }
+</style>
+</head>
+<body>
+<div id="loading" class="loading">Connecting to schedule…</div>
+<div id="sync-toast" class="sync">Saved ✓</div>
+<div id="app" style="display:none"></div>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js';
+import { getDatabase, ref, set, onValue } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-database.js';
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyApp96rZ_NztAvsSWk32KYR9qComt3oC8c",
+  authDomain: "salon-schedule-fcff2.firebaseapp.com",
+  databaseURL: "https://salon-schedule-fcff2-default-rtdb.firebaseio.com",
+  projectId: "salon-schedule-fcff2",
+  storageBucket: "salon-schedule-fcff2.firebasestorage.app",
+  messagingSenderId: "507720841808",
+  appId: "1:507720841808:web:9455e5bf6cc17a67faaf55"
+};
+
+const STAFF = [
+  { id: 0, role: "Nail Technician", color: "#B85C5C", def: "Joseling" },
+  { id: 1, role: "Nail Technician", color: "#C07845", def: "Leydis" },
+  { id: 2, role: "Hair Stylist",    color: "#7B5EA7", def: "Sandra" },
+  { id: 3, role: "Makeup Artist",   color: "#3D8B8B", def: "Esteban" },
+];
+
+const SLOTS = [];
+for (let h = 10; h < 19; h++) {
+  for (let m = 0; m < 60; m += 30) {
+    if (h * 60 + m >= 19 * 60) break;
+    const ap = h >= 12 ? "PM" : "AM";
+    const dh = h === 12 ? 12 : h > 12 ? h - 12 : h;
+    SLOTS.push({ label: `${dh}:${m === 0 ? "00" : "30"} ${ap}`, isHour: m === 0 });
+  }
+}
+
+const DURATIONS = [
+  { label: "30 min", s: 1 }, { label: "1 hr", s: 2 }, { label: "1.5 hr", s: 3 },
+  { label: "2 hr", s: 4 }, { label: "2.5 hr", s: 5 }, { label: "3 hr", s: 6 },
+];
+
+const DS  = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const MO  = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const fmt = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const todayK = fmt(new Date());
+
+let state = {
+  date: new Date(),
+  bookings: {},
+  names: STAFF.reduce((a, s) => ({...a, [s.id]: s.def}), {}),
+  view: "day", modal: null, dur: 1, editing: null,
+};
+let db = null;
+
+function showToast() {
+  const t = document.getElementById('sync-toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function startFirebase() {
+  try {
+    const app = initializeApp(FIREBASE_CONFIG);
+    db = getDatabase(app);
+    onValue(ref(db, 'salon/bookings'), snap => { state.bookings = snap.val() || {}; render(); });
+    onValue(ref(db, 'salon/names'), snap => { if (snap.val()) state.names = snap.val(); render(); });
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    render();
+  } catch(e) {
+    document.getElementById('loading').textContent = 'Connection failed. Check your internet and try again.';
+  }
+}
+
+function saveBookings() { if (db) { set(ref(db,'salon/bookings'), state.bookings); showToast(); } }
+function saveNames()    { if (db) { set(ref(db,'salon/names'), state.names); showToast(); } }
+
+const dk = () => fmt(state.date);
+
+function getBks(d, sid) {
+  return Object.entries(state.bookings)
+    .filter(([k]) => { const p = k.split(':'); return p[0]===d && +p[1]===sid; })
+    .map(([k,v]) => ({ si: +k.split(':')[2], dur: v.dur }));
+}
+function occupied(d, sid, si) {
+  for (const b of getBks(d,sid)) if (si>=b.si && si<b.si+b.dur) return b;
+  return null;
+}
+function weekDates() {
+  return Array.from({length:7},(_,i)=>{ const d=new Date(state.date); d.setDate(d.getDate()-state.date.getDay()+i); return d; });
+}
+
+window.shiftDate  = n => { state.date=new Date(state.date); state.date.setDate(state.date.getDate()+n); render(); };
+window.setView    = v => { state.view=v; render(); };
+window.goToday    = () => { state.date=new Date(); render(); };
+window.setDate    = k => { state.date=new Date(k+'T12:00:00'); render(); };
+window.setDateDay = k => { state.date=new Date(k+'T12:00:00'); state.view='day'; render(); };
+window.closeModal = () => { state.modal=null; render(); };
+window.setDur     = d => { state.dur=d; render(); };
+window.startEdit  = sid => { state.editing=sid; render(); };
+
+window.clickSlot = (sid,si) => {
+  const occ=occupied(dk(),sid,si);
+  if(occ) state.modal={type:'cancel',sid,si:occ.si};
+  else { state.dur=1; state.modal={type:'book',sid,si}; }
+  render();
+};
+window.doBook = () => {
+  const {sid,si}=state.modal;
+  if(si+state.dur>SLOTS.length){alert('Extends past 7 PM.');return;}
+  for(let i=0;i<state.dur;i++) if(occupied(dk(),sid,si+i)){alert('Slot already booked.');return;}
+  state.bookings={...state.bookings,[`${dk()}:${sid}:${si}`]:{dur:state.dur}};
+  saveBookings(); state.modal=null; render();
+};
+window.doCancel = () => {
+  const nb={...state.bookings}; delete nb[`${dk()}:${state.modal.sid}:${state.modal.si}`];
+  state.bookings=nb; saveBookings(); state.modal=null; render();
+};
+window.finishEdit = (sid,val) => {
+  const t=(val||'').trim();
+  if(t){state.names={...state.names,[sid]:t};saveNames();}
+  state.editing=null; render();
+};
+
+function render() {
+  const app=document.getElementById('app');
+  const d=state.date, curDk=dk(), wd=weekDates(), SH=48, TH=SLOTS.length*SH;
+
+  const hdr=`<div class="hdr">
+    <div><div class="hdr-title">Salon Schedule</div><div class="hdr-sub">10 AM – 7 PM · 7 Days</div></div>
+    <div class="vtog">
+      <button class="vbtn${state.view==='day'?' on':''}" onclick="setView('day')">Day</button>
+      <button class="vbtn${state.view==='week'?' on':''}" onclick="setView('week')">Week</button>
+    </div></div>`;
+
+  const nav=`<div class="nav">
+    <button class="arr" onclick="shiftDate(-1)">‹</button>
+    <div class="date-info"><div class="date-main">${DS[d.getDay()]}, ${MO[d.getMonth()]} ${d.getDate()}</div><div class="date-year">${d.getFullYear()}</div></div>
+    <div class="week-strip">${wd.map(d2=>{const k=fmt(d2);return`<div class="wd${k===curDk?' cur':''}${k===todayK?' today-d':''}" onclick="setDate('${k}')"><span class="wdl">${DS[d2.getDay()]}</span><span class="wdn">${d2.getDate()}</span></div>`;}).join('')}</div>
+    <button class="today-btn" onclick="goToday()">Today</button>
+    <button class="arr" onclick="shiftDate(1)">›</button>
+  </div>`;
+
+  const dayView=()=>{
+    const tc=`<div class="time-col"><div class="time-hdr"></div>${SLOTS.map(s=>`<div class="ts ${s.isHour?'hr':'hf'}">${s.isHour?s.label:''}</div>`).join('')}</div>`;
+    const cols=STAFF.map(st=>{
+      const bks=getBks(curDk,st.id), nm=state.names[st.id]||st.def;
+      const nameEl=state.editing===st.id
+        ?`<input class="nm-in" id="ne_${st.id}" value="${nm}"/>`
+        :`<span style="cursor:text" ondblclick="startEdit(${st.id})">${nm}</span>`;
+      return`<div class="sc" style="border-top:3px solid ${st.color}">
+        <div class="shd"><div class="sn"><span class="dot" style="background:${st.color}"></span>${nameEl}</div><div class="sr">${st.role}</div></div>
+        <div class="sa" style="height:${TH}px">
+          ${SLOTS.map((s,i)=>`<div class="slot ${s.isHour?'hr':'hf'}" style="top:${i*SH}px" onclick="clickSlot(${st.id},${i})"></div>`).join('')}
+          ${bks.map(b=>`<div class="bk" style="top:${b.si*SH+2}px;height:${b.dur*SH-4}px;background:${st.color}">BOOKED</div>`).join('')}
+        </div></div>`;
+    }).join('');
+    return`<div class="legend">
+      <span class="li"><span class="lb" style="background:#EEE8DF;border:1px solid #DDD"></span>Available</span>
+      <span class="li"><span class="lb" style="background:#B85C5C"></span>Booked</span>
+      <span class="li" style="margin-left:auto;font-size:9px">Tap slot to book · Tap booking to remove · Double-tap name to rename</span>
+    </div><div class="day-view"><div class="day-inner">${tc}${cols}</div></div>`;
+  };
+
+  const weekView=()=>{
+    const hRow=`<div class="wvr"><div class="wcn"><span style="font-size:9px;color:#999;text-transform:uppercase">Staff</span></div>
+      ${wd.map(d2=>{const k=fmt(d2);return`<div class="whc" style="${k===todayK?'background:#FFF8EE':k===curDk?'background:#F5EDD8':''}"><div style="font-size:8px;color:#999;text-transform:uppercase">${DS[d2.getDay()]}</div><div style="font-size:14px;font-weight:700;color:#1E1612;margin-top:2px">${d2.getDate()}</div></div>`;}).join('')}</div>`;
+    const sRows=STAFF.map(st=>{
+      const cells=wd.map(d2=>{const k=fmt(d2),cnt=getBks(k,st.id).length;
+        return`<div class="wdc" style="${k===todayK?'background:#FFFBF4':k===curDk?'background:#FFF5E8':''}" onclick="setDateDay('${k}')"><span class="badge" style="background:${cnt>0?st.color:'#EEE8DF'};color:${cnt>0?'white':'#B0A090'}">${cnt}</span></div>`;
+      }).join('');
+      return`<div class="wvr"><div class="wsc"><span style="width:8px;height:8px;border-radius:50%;background:${st.color};flex-shrink:0;display:inline-block"></span><div><div style="font-size:11px;font-weight:700">${state.names[st.id]||st.def}</div><div style="font-size:9px;color:#999">${st.role}</div></div></div>${cells}</div>`;
+    }).join('');
+    return`<div class="week-view"><div class="wg">${hRow}${sRows}</div><div style="text-align:center;margin-top:10px;font-size:11px;color:#999">Numbers = booked appointments · Tap any cell to open Day view</div></div>`;
+  };
+
+  const modal=()=>{
+    if(!state.modal)return'';
+    const m=state.modal,st=STAFF.find(s=>s.id===m.sid),nm=state.names[m.sid]||st.def,sl=SLOTS[m.si]?.label||'';
+    const ds=`${DS[d.getDay()]}, ${MO[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    if(m.type==='book')return`<div class="ov" onclick="closeModal()"><div class="mbox" onclick="event.stopPropagation()">
+      <div class="mt">Book Appointment</div><div class="ms">${nm} · ${sl}<br>${ds}</div>
+      <div class="ml">Select Duration</div>
+      <div class="dg">${DURATIONS.map(dd=>`<button class="db${state.dur===dd.s?' sel':''}" onclick="setDur(${dd.s})">${dd.label}</button>`).join('')}</div>
+      <div class="br"><button class="bx" onclick="closeModal()">Cancel</button><button class="bc" onclick="doBook()">Confirm</button></div>
+    </div></div>`;
+    return`<div class="ov" onclick="closeModal()"><div class="mbox" onclick="event.stopPropagation()">
+      <div class="mt">Remove Booking?</div><div class="ms">${nm} · ${sl}<br>${ds}</div>
+      <p style="font-size:13px;color:#777;margin-bottom:16px;line-height:1.5">This will clear the slot and mark it available again.</p>
+      <div class="br"><button class="bx" onclick="closeModal()">Keep</button><button class="bd" onclick="doCancel()">Remove</button></div>
+    </div></div>`;
+  };
+
+  app.innerHTML=hdr+nav+(state.view==='day'?dayView():weekView())+modal();
+
+  STAFF.forEach(st=>{
+    if(state.editing===st.id){
+      const inp=document.getElementById(`ne_${st.id}`);
+      if(inp){
+        inp.focus();inp.select();
+        inp.onblur=()=>window.finishEdit(st.id,inp.value);
+        inp.onkeydown=e=>{if(e.key==='Enter')window.finishEdit(st.id,inp.value);if(e.key==='Escape'){state.editing=null;render();}};
+      }
+    }
+  });
+}
+
+startFirebase();
+</script>
+</body>
+</html>
