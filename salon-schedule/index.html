@@ -17,75 +17,114 @@
 html, body { height: 100%; overscroll-behavior: none; }
 body { font-family: -apple-system, 'Segoe UI', sans-serif; background: #F8F5F0; color: #1E1612; -webkit-tap-highlight-color: transparent; }
 button, input, select { font-family: inherit; }
-.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
-.hdr { flex-shrink: 0; background: #1E1612; padding: calc(10px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.hdr-title { font-size: 18px; font-weight: 700; color: #F2E8D5; }
-.hdr-sub { font-size: 9px; color: #A08A72; text-transform: uppercase; letter-spacing: .1em; margin-top: 2px; }
-.hdr-r { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.vtog { display: flex; gap: 2px; background: rgba(255,255,255,.1); border-radius: 8px; padding: 3px; }
-.vbtn { padding: 8px 13px; border: none; background: transparent; color: #A08A72; font-size: 11px; font-weight: 600; cursor: pointer; border-radius: 6px; text-transform: uppercase; letter-spacing: .06em; }
-.vbtn.on { background: #F2E8D5; color: #1E1612; }
-.hbtn { padding: 8px 11px; border: 1px solid rgba(255,255,255,.2); background: transparent; color: #F2E8D5; font-size: 11px; font-weight: 600; cursor: pointer; border-radius: 7px; }
-.nav { flex-shrink: 0; background: white; padding: 8px 12px; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px; border-bottom: 1px solid #EBE6DF; }
-.arr { width: 38px; height: 38px; background: white; border: 1px solid #DDD; border-radius: 7px; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.arr:active { background: #F5F0E8; }
-.date-info { min-width: 0; }
-.date-main { font-size: 15px; font-weight: 700; white-space: nowrap; }
-.date-year { font-size: 9px; color: #999; text-transform: uppercase; letter-spacing: .07em; margin-top: 1px; }
-.week-strip { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
-.wd { display: flex; flex-direction: column; align-items: center; padding: 5px 0; border-radius: 7px; cursor: pointer; border: 1.5px solid transparent; flex-shrink: 0; }
-.wd.cur { background: #1E1612; }
-.wd.today-d { border-color: #C07845; }
-.wdl { font-size: 8px; text-transform: uppercase; letter-spacing: .06em; color: #999; }
-.wd.cur .wdl { color: #888; }
-.wdn { font-size: 13px; font-weight: 700; color: #1E1612; margin-top: 1px; }
-.wd.cur .wdn { color: white; }
-.today-btn { height: 38px; padding: 0 12px; background: white; border: 1px solid #DDD; border-radius: 7px; font-size: 10px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: .06em; flex-shrink: 0; }
-.legend { flex-shrink: 0; padding: 6px 14px; font-size: 10px; color: #999; border-top: 1px solid #EBE6DF; background: white; }
-.chips { flex-shrink: 0; display: flex; gap: 6px; overflow-x: auto; padding: 7px 12px; background: white; border-bottom: 1px solid #EBE6DF; scrollbar-width: none; }
+.app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: #fff; }
+/* Top bar: menu · month title · new booking */
+.top { flex-shrink: 0; background: #fff; padding: calc(4px + env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) 2px max(6px, env(safe-area-inset-left)); display: grid; grid-template-columns: 46px 1fr 46px; align-items: center; }
+.ibtn { width: 44px; height: 44px; border: none; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #1E1612; border-radius: 12px; }
+.ibtn:active, .ttl:active { background: #F5F0E8; }
+.ttl { justify-self: center; border: none; background: transparent; font-size: 19px; font-weight: 700; color: #1E1612; display: flex; align-items: center; gap: 5px; cursor: pointer; padding: 7px 10px; border-radius: 10px; }
+.bar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 12px 8px; }
+.seg { display: flex; background: #F5F0E8; border-radius: 10px; padding: 3px; }
+.seg button { border: none; background: transparent; padding: 7px 13px; font-size: 12px; font-weight: 600; color: #7A6A5A; border-radius: 8px; cursor: pointer; }
+.seg button.on { background: #1E1612; color: #F2E8D5; }
+.navs { display: flex; gap: 5px; align-items: center; }
+.nbtn { height: 34px; min-width: 34px; padding: 0 11px; border: 1px solid #EBE6DF; background: #fff; border-radius: 9px; font-size: 13px; font-weight: 600; color: #1E1612; cursor: pointer; }
+.nbtn:active { background: #F5F0E8; }
+.chips { flex-shrink: 0; display: flex; gap: 6px; overflow-x: auto; padding: 0 12px 8px; background: #fff; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
-.chip { flex-shrink: 0; display: flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 18px; border: 1.5px solid #EBE6DF; background: white; font-size: 12px; font-weight: 600; color: #1E1612; cursor: pointer; }
+.chip { flex-shrink: 0; display: flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 18px; border: 1.5px solid #EBE6DF; background: white; font-size: 12px; font-weight: 600; color: #1E1612; cursor: pointer; }
 .chip.on { background: #1E1612; color: #F2E8D5; border-color: #1E1612; }
-.day-view { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; padding-bottom: env(safe-area-inset-bottom); }
-.day-inner { display: flex; }
-.time-col { width: 52px; flex-shrink: 0; position: sticky; left: 0; z-index: 3; background: #F8F5F0; }
-.time-hdr { position: sticky; top: 0; z-index: 4; background: #F8F5F0; height: 56px; border-bottom: 1px solid #EBE6DF; border-right: 1px solid #EBE6DF; }
-.ts { height: 44px; border-right: 1px solid #EBE6DF; padding: 3px 4px 0; font-size: 10px; color: #888; font-weight: 500; }
-.ts.hr, .slot.hr { border-bottom: 1px solid #EEE8E0; }
-.ts.hf, .slot.hf { border-bottom: 1px solid #D0C8BE; }
-.sc { flex: 1; min-width: 112px; border-right: 1px solid #EBE6DF; }
-.sc:last-child { border-right: none; }
-.shd { position: sticky; top: 0; z-index: 2; background: #F8F5F0; border-top: 3px solid var(--c); height: 56px; border-bottom: 1px solid #EBE6DF; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.sn { font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 4px; text-align: center; }
-.sr { font-size: 8px; color: #999; text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
-.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
-.sa { position: relative; }
-.slot { height: 44px; cursor: pointer; position: absolute; left: 0; right: 0; }
-.slot:active { background: rgba(0,0,0,.06); }
-.bk { position: absolute; left: 3px; right: 3px; border-radius: 8px; cursor: pointer; color: white; padding: 5px 8px; overflow: hidden; font-size: 11px; line-height: 1.3; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
-.bk b { display: block; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bk .who { font-weight: 600; opacity: 1; margin-top: 1px; }
-.bk .tm { opacity: .85; margin-top: 1px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+/* Calendar grid (week + day). --h = pixels per hour (pinch to zoom), --cw = minimum column width */
+.cal { flex: 1; min-height: 0; overflow: auto; position: relative; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; background: #fff; }
+.chead { position: sticky; top: 0; z-index: 6; display: flex; background: #fff; border-bottom: 1px solid #EBE6DF; min-width: fit-content; }
+.cgut { width: 52px; flex-shrink: 0; position: sticky; left: 0; background: #fff; z-index: 2; }
+.ch { flex: 1; min-width: var(--cw); margin: 0 3px; text-align: center; padding: 9px 2px 8px; font-size: 15px; color: #6B5D50; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch.today { color: #1E1612; font-weight: 800; }
+.ch.today::after { content: ''; display: block; width: 18px; height: 3px; background: #C07845; border-radius: 2px; margin: 4px auto 0; }
+.ch .sub { display: block; font-size: 10px; color: #A0948A; font-weight: 500; margin-top: 2px; text-transform: uppercase; letter-spacing: .05em; }
+.ch .cdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+.cbody { display: flex; position: relative; min-width: fit-content; padding: 8px 0 24px; }
+.tg { width: 52px; flex-shrink: 0; position: sticky; left: 0; z-index: 5; background: #fff; }
+.tl { height: var(--h); font-size: 11px; color: #6B5D50; text-align: right; padding-right: 7px; white-space: nowrap; }
+.tl span { position: relative; top: -7px; }
+.col { flex: 1; min-width: var(--cw); position: relative; margin: 0 3px; cursor: pointer;
+  background-image: repeating-linear-gradient(to bottom, #E4DDD4 0, #E4DDD4 1px, transparent 1px, transparent calc(var(--h) / 2), #F0EBE4 calc(var(--h) / 2), #F0EBE4 calc(var(--h) / 2 + 1px), transparent calc(var(--h) / 2 + 1px), transparent var(--h)); }
+.col.past { background-color: #F6F3EF; }
+.ev { position: absolute; left: 1px; right: 1px; border-radius: 6px; padding: 3px 5px; color: #fff; font-size: 10.5px; line-height: 1.25; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.14); cursor: pointer; z-index: 2; }
+.ev b { display: block; font-weight: 700; font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+.ev span { display: block; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal.day .ev { padding: 5px 8px; font-size: 12px; line-height: 1.3; }
+.cal.day .ev b { font-size: 13.5px; }
+.ev.tiny b, .cal.week:not(.roomy) .ev b { white-space: nowrap; }
+.cal.week .ev { padding: 3px 4px; }
+.now { position: absolute; left: 0; right: 0; height: 2px; background: #B85C5C; z-index: 3; pointer-events: none; }
+.now::before { content: ''; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #B85C5C; }
+.strip { flex-shrink: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 0 10px 8px; }
+.sd { border: none; background: transparent; border-radius: 12px; padding: 5px 0; display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer; color: #6B5D50; }
+.sd span { font-size: 11px; }
+.sd b { font-size: 16px; color: #1E1612; }
+.sd.today b { color: #C07845; }
+.sd.on { background: #1E1612; }
+.sd.on span, .sd.on b { color: #F2E8D5; }
+.calwrap { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; }
+.zhint { position: absolute; right: 10px; bottom: 10px; z-index: 7; display: flex; gap: 4px; }
+.zhint button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #EBE6DF; background: rgba(255,255,255,.95); font-size: 18px; font-weight: 600; color: #1E1612; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+/* Month */
+.mon { padding: 0 8px 16px; }
+.mhd { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; color: #A0948A; font-weight: 600; padding: 4px 0 6px; position: sticky; top: 0; background: #fff; z-index: 2; }
+.mgrid { display: grid; grid-template-columns: repeat(7, 1fr); border-top: 1px solid #EBE6DF; border-left: 1px solid #EBE6DF; }
+.mc { min-height: 88px; border-right: 1px solid #EBE6DF; border-bottom: 1px solid #EBE6DF; padding: 4px 3px; cursor: pointer; overflow: hidden; }
+.mc.out { background: #FAF8F5; }
+.mc.out .mn { color: #C8BEB3; }
+.mn { font-size: 13px; font-weight: 600; color: #1E1612; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; margin-bottom: 2px; }
+.mc.today .mn { background: #1E1612; color: #F2E8D5; }
+.mev { font-size: 10px; color: #fff; border-radius: 4px; padding: 1px 4px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mmore { font-size: 10px; color: #8A7B6D; margin-top: 2px; font-weight: 600; }
+/* Bottom tabs */
+.tabs { flex-shrink: 0; display: flex; justify-content: space-around; gap: 4px; border-top: 1px solid #EBE6DF; background: #fff; padding: 6px max(8px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)); }
+.tab { flex: 1; max-width: 120px; border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px 7px; border-radius: 16px; font-size: 11.5px; color: #1E1612; font-weight: 600; cursor: pointer; }
+.tab.on { background: #F2EDE6; }
+.tab svg { width: 25px; height: 25px; }
+/* Manager pages: Clientes, Mensajes, Más */
+.page { flex: 1; min-height: 0; overflow: auto; background: #F8F5F0; padding: 4px 14px 20px; }
+.ptitle { font-size: 26px; font-weight: 800; margin: 6px 2px 4px; }
+.psub { font-size: 12px; color: #8A7B6D; margin: 0 2px 12px; line-height: 1.5; }
+.srch { width: 100%; padding: 11px 13px; border: 1.5px solid #EBE6DF; border-radius: 12px; font-size: 16px; background: #fff; margin-bottom: 12px; -webkit-appearance: none; }
+.srch:focus { outline: none; border-color: #C07845; }
+.box { background: #fff; border-radius: 14px; border: 1px solid #EFE9E1; overflow: hidden; margin-bottom: 14px; }
+.li { display: flex; align-items: center; gap: 11px; padding: 12px 14px; border-bottom: 1px solid #F3EFE9; cursor: pointer; }
+.li:last-child { border-bottom: none; }
+.li:active { background: #FAF7F3; }
+.av { width: 38px; height: 38px; border-radius: 50%; background: #F2E8D5; color: #5B4B3B; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+.lmain { flex: 1; min-width: 0; }
+.ln { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ls { font-size: 12px; color: #8A7B6D; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lr { font-size: 12px; color: #8A7B6D; text-align: right; flex-shrink: 0; }
+.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px; white-space: nowrap; }
+.p-ok { background: #E3F1E4; color: #2E6B34; }
+.p-wait { background: #F2EDE6; color: #6B5D50; }
+.p-soon { background: #FFF1DD; color: #9A5B16; }
+.p-bad { background: #F8E1E1; color: #A03E3E; }
+.p-off { background: #EEEEEE; color: #777; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+.stat { background: #fff; border: 1px solid #EFE9E1; border-radius: 12px; padding: 10px 6px; text-align: center; }
+.stat b { display: block; font-size: 20px; }
+.stat span { font-size: 10.5px; color: #8A7B6D; }
+.grp { font-size: 11px; font-weight: 700; color: #8A7B6D; text-transform: uppercase; letter-spacing: .08em; margin: 16px 4px 7px; }
+.seg.wide { margin-bottom: 12px; }
+.seg.wide button { flex: 1; }
+.empty { text-align: center; color: #A0948A; font-size: 13px; padding: 28px 10px; }
+.warn { background: #FFF6E8; border: 1px solid #F1D9B5; color: #7A4B12; border-radius: 12px; padding: 11px 13px; font-size: 12.5px; line-height: 1.5; margin-bottom: 14px; }
+.warn.bad { background: #FBEAEA; border-color: #EBC4C4; color: #8E3434; }
 .cap::first-letter { text-transform: uppercase; }
 .dhead { border-left: 5px solid var(--c); padding: 2px 0 2px 12px; margin-bottom: 14px; }
 .dlabel { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #999; margin-bottom: 2px; }
 .dhead .mt { margin-bottom: 6px; }
 .dwhen { font-size: 14px; color: #555; line-height: 1.5; }
 .dwhen b { color: #1E1612; }
-.bk span { display: block; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bk.short { padding: 3px 6px; line-height: 1.25; }
-.bk:not(.short) b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.week-view { flex: 1; min-height: 0; overflow: auto; padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); }
-.wg { border: 1px solid #EBE6DF; border-radius: 10px; overflow: hidden; background: white; overflow-x: auto; }
-.wvr { display: flex; border-bottom: 1px solid #EBE6DF; }
-.wvr:last-child { border-bottom: none; }
-.wsc { width: 96px; overflow: hidden; flex-shrink: 0; padding: 9px 10px; border-right: 1px solid #EBE6DF; display: flex; align-items: center; gap: 6px; background: #FAFAF7; }
-.wdc { flex: 1; padding: 8px 2px; text-align: center; cursor: pointer; border-right: 1px solid #EBE6DF; min-width: 32px; }
-.wdc:last-child { border-right: none; }
-.whc { flex: 1; padding: 8px 2px; text-align: center; border-right: 1px solid #EBE6DF; background: #F0EBE2; min-width: 32px; }
-.whc:last-child { border-right: none; }
-.wcn { width: 96px; flex-shrink: 0; border-right: 1px solid #EBE6DF; background: #F0EBE2; padding: 8px 10px; display: flex; align-items: center; }
-.badge { display: inline-flex; width: 26px; height: 26px; border-radius: 6px; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+.acts { display: flex; gap: 7px; margin-top: 12px; }
+.acts a { flex: 1; text-align: center; padding: 11px; border-radius: 10px; background: #F5F0E8; color: #1E1612; font-size: 13px; font-weight: 600; text-decoration: none; }
 .ov { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 300; display: flex; align-items: flex-end; justify-content: center; }
 @media (min-width: 500px) { .ov { align-items: center; } }
 .mbox { background: white; border-radius: 18px 18px 0 0; padding: 22px 18px calc(24px + env(safe-area-inset-bottom)); width: 100%; max-width: 380px; max-height: 92vh; overflow-y: auto; }
@@ -229,9 +268,10 @@ const callSetPin = httpsCallable(fns, 'setPin');
 // ---------- State ----------
 const state = {
   user: null, me: null, role: null, mySid: null,
-  staff: {}, agenda: {}, clients: {}, roles: {},
+  staff: {}, agenda: {}, clients: {}, roles: {}, reminders: {},
   staffLoaded: false,
-  date: new Date(), view: 'day', modal: null, focus: 'all', scrollToNow: true,
+  date: new Date(), view: 'week', tab: 'cal', modal: null, focus: 'all', scrollToNow: true,
+  zoom: { week: 52, day: 96 }, q: '', msgTab: 'next',
   login: { pin: '', busy: false, err: '' },
 };
 let roleUnsub = null, dataUnsubs = [], clientSubs = {}, seeded = false;
@@ -251,7 +291,7 @@ function save(updates, okMsg = 'Guardado ✓') {
 function stopData() {
   dataUnsubs.forEach(u => u()); dataUnsubs = [];
   Object.values(clientSubs).forEach(u => u()); clientSubs = {};
-  Object.assign(state, { staff: {}, agenda: {}, clients: {}, roles: {}, staffLoaded: false, role: null, mySid: null, modal: null });
+  Object.assign(state, { staff: {}, agenda: {}, clients: {}, roles: {}, reminders: {}, staffLoaded: false, role: null, mySid: null, modal: null });
   renderModal();
 }
 
@@ -259,8 +299,8 @@ onAuthStateChanged(auth, user => {
   if (roleUnsub) { roleUnsub(); roleUnsub = null; }
   stopData();
   state.user = user;
-  // Every sign-in starts on today's day view, scrolled to the current time.
-  Object.assign(state, { date: new Date(), view: 'day', focus: 'all', scrollToNow: true });
+  // Every sign-in starts on this week, scrolled to the current time.
+  Object.assign(state, { date: new Date(), view: 'week', tab: 'cal', focus: 'all', scrollToNow: true });
   if (!user) { state.login = { pin: '', busy: false, err: '' }; render(); return; }
   renderMsg('Cargando tu agenda…');
   // Live: if the manager deactivates this person, access ends immediately.
@@ -281,6 +321,7 @@ function startData(r) {
     on('agenda', s => { state.agenda = s.val() || {}; render(); });
     on('clients', s => { state.clients = s.val() || {}; render(); });
     on('roles', s => { state.roles = s.val() || {}; });
+    on('reminders', s => { state.reminders = s.val() || {}; render(); });
   } else {
     const sid = r.staffId;
     on(`staff/${sid}`, s => { state.staff = s.val() ? { [sid]: s.val() } : {}; state.staffLoaded = true; render(); });
@@ -331,12 +372,41 @@ const findBk = (sid, id) => { const b = state.agenda[sid]?.[id]; return b ? { id
 
 // ---------- Actions ----------
 const A = window.A = {
-  shift(n) { state.date = new Date(state.date); state.date.setDate(state.date.getDate() + (state.view === 'week' ? 7 * n : n)); render(); },
-  view(v) { state.view = v; render(); },
-  today() { state.date = new Date(); state.scrollToNow = true; render(); },
+  shift(n) {
+    const d = new Date(state.date);
+    if (state.view === 'month') { d.setDate(1); d.setMonth(d.getMonth() + n); } else d.setDate(d.getDate() + (state.view === 'week' ? 7 * n : n));
+    state.date = d; render();
+  },
+  view(v) { state.view = v; state.tab = 'cal'; state.scrollToNow = true; render(); },
+  today() { state.date = new Date(); state.tab = 'cal'; state.scrollToNow = true; render(); },
+  tab(t) { if (!isMgr() && t !== 'cal') return; state.tab = t; if (t === 'cal') state.scrollToNow = true; render(); },
+  msgTab(t) { state.msgTab = t; render(); },
+  search(v) { state.q = v; render(); },
+  zoomBy(f) { state.zoom[state.view] = Math.round(Math.min(240, Math.max(28, zoomPx() * f))); render(); },
+  menu() { state.modal = { type: 'menu' }; renderModal(); },
+  client(phone) { state.modal = { type: 'client', phone }; renderModal(); },
+  // New booking from the + button (or a client's page). The manager chooses who does it in the form.
+  newBooking(prefill) {
+    const k = state.view === 'month' && dk() < todayK() ? todayK() : dk();
+    const now = new Date(), next = Math.ceil((now.getHours() * 60 + now.getMinutes()) / STEP) * STEP;
+    const start = k === todayK() && next >= OPEN && next < CLOSE ? next : 10 * 60;
+    const sid = isMgr() ? (state.focus !== 'all' ? state.focus : visibleStaff()[0]?.id) : state.mySid;
+    if (!sid) return toast('Primero agrega una trabajadora en Equipo.', true);
+    state.modal = { type: 'form', sid, date: k, start, pickStaff: isMgr(), prefill }; renderModal();
+  },
+  // Tap on an empty part of the calendar: book at that time.
+  tapCol(e, date, sid) {
+    const r = e.currentTarget.getBoundingClientRect(), half = zoomPx() / 2;
+    const start = Math.min(CLOSE - STEP, OPEN + Math.max(0, Math.floor((e.clientY - r.top) / half)) * STEP);
+    if (!isMgr()) sid = state.mySid;
+    const pick = isMgr() && !sid;
+    if (pick) sid = state.focus !== 'all' ? state.focus : visibleStaff()[0]?.id;
+    if (!sid) return;
+    state.modal = { type: 'form', sid, date, start, pickStaff: pick }; renderModal();
+  },
   focus(sid) { state.focus = sid; render(); },
   day(k) { state.date = new Date(k + 'T12:00:00'); render(); },
-  dayView(k, sid) { state.date = new Date(k + 'T12:00:00'); state.view = 'day'; if (sid && isMgr()) state.focus = sid; state.scrollToNow = true; render(); },
+  dayView(k, sid) { state.date = new Date(k + 'T12:00:00'); state.view = 'day'; state.tab = 'cal'; if (sid && isMgr()) state.focus = sid; state.scrollToNow = true; render(); },
   logout() { signOut(auth); },
   close() { state.modal = null; renderModal(); },
   slot(sid, start) {
@@ -354,6 +424,8 @@ const A = window.A = {
   async submitForm() {
     const m = state.modal, v = id => document.getElementById(id).value;
     const err = t => { document.getElementById('f_err').textContent = t; };
+    if (m.pickStaff && document.getElementById('f_staff')) m.sid = v('f_staff');
+    if (!isMgr()) m.sid = state.mySid;
     const date = v('f_date'), start = +v('f_start'), dur = +v('f_dur');
     const service = v('f_service').trim(), name = v('f_name').trim(), phone = normPhone(v('f_phone'));
     const consent = document.getElementById('f_consent').checked;
@@ -521,80 +593,297 @@ function renderLogin() {
 }
 
 // ---------- Main render ----------
+const MESES = MO.map(m => m[0].toUpperCase() + m.slice(1));
+const DL = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+const ICON = {
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M8 3v3M16 3v3M13 17l4-4"/></svg>',
+  cli: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="12" cy="10.5" r="2.5"/><path d="M7.5 17c.8-2 2.5-3 4.5-3s3.7 1 4.5 3M9 3v3M15 3v3"/></svg>',
+  msg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M18 9h2a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  dots: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>',
+  down: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+};
+// The WhatsApp key in use is temporary (see GUIA.md). The manager gets a warning as the date approaches.
+const WA_KEY_EXPIRES = '2027-02-08';
+
+// Everything about one appointment that the lists need.
+function allBookings() {
+  const out = [];
+  for (const [sid, list] of Object.entries(state.agenda)) for (const [id, b] of Object.entries(list || {})) out.push({ id, sid, ...b });
+  return out;
+}
+const startMs = b => new Date(`${b.date}T${b.start}:00`).getTime();
+// Mirrors the server rules (functions/reminders.js): sent 1–24 h before, only with consent, never twice.
+function reminderInfo(b) {
+  const r = state.reminders[b.id], c = state.clients[b.id], mins = (startMs(b) - Date.now()) / 60000;
+  if (r?.status === 'sent') return { cls: 'p-ok', text: 'Enviado', when: r.at };
+  if (r?.status === 'sending') return { cls: 'p-wait', text: 'Enviando…' };
+  if (r?.status === 'error') return { cls: 'p-bad', text: 'Error', detail: r.error || '' };
+  if (r?.status === 'skipped') return { cls: 'p-off', text: 'No enviado', detail: r.reason === 'daily-limit' ? 'Se llegó al límite diario de seguridad.' : 'Esa clienta ya recibió un recordatorio ese día (protección contra mensajes repetidos).' };
+  if (!c) return { cls: 'p-off', text: 'Sin datos' };
+  if (!c.consent) return { cls: 'p-off', text: 'Sin permiso' };
+  if (mins < 0) return { cls: 'p-bad', text: 'No se envió', detail: 'Se agendó con menos de 1 hora de anticipación.' };
+  if (mins < 60) return { cls: 'p-bad', text: 'Muy tarde', detail: 'Falta menos de 1 hora: ya no se envía.' };
+  if (mins <= 24 * 60) return { cls: 'p-soon', text: 'Sale en minutos' };
+  const at = new Date(startMs(b) - 24 * 3600e3);
+  return { cls: 'p-wait', text: 'Programado', when: at.getTime(), future: true };
+}
+const shortWhen = ts => { const d = new Date(ts); return `${DS[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()].slice(0, 3)} · ${timeLabel(d.getHours() * 60 + d.getMinutes())}`; };
+
 function render() {
   if (!state.user) return renderLogin();
   if (!state.role) return;
   if (!state.staffLoaded) return renderMsg('Cargando tu agenda…');
   const staffList = visibleStaff();
   if (!isMgr() && !staffList.length) return renderMsg('Tu perfil no está activo. Habla con el manager.', true);
+  if (!isMgr()) state.tab = 'cal';
 
-  const d = state.date, curDk = dk(), tk = todayK(), wd = weekDates();
-  const me = isMgr() ? `Manager · ${esc(state.me?.name || '')}` : `${esc(staffList[0].name)} · tu agenda`;
-  const hdr = `<div class="hdr">
-    <div><div class="hdr-title">Salon Schedule</div><div class="hdr-sub">${me}</div></div>
-    <div class="hdr-r">
-      <div class="vtog"><button class="vbtn${state.view === 'day' ? ' on' : ''}" onclick="A.view('day')">Día</button><button class="vbtn${state.view === 'week' ? ' on' : ''}" onclick="A.view('week')">Semana</button></div>
-      ${isMgr() ? `<button class="hbtn" onclick="A.team()">Equipo</button>` : ''}
-      <button class="hbtn" onclick="A.logout()">Salir</button>
-    </div></div>`;
-  const nav = `<div class="nav">
-    <button class="arr" onclick="A.shift(-1)" aria-label="Anterior">‹</button>
-    <div class="date-info"><div class="date-main">${DS[d.getDay()]}, ${d.getDate()} de ${MO[d.getMonth()]}</div><div class="date-year">${d.getFullYear()}</div></div>
-    <button class="today-btn" onclick="A.today()">Hoy</button>
-    <button class="arr" onclick="A.shift(1)" aria-label="Siguiente">›</button>
-    <div class="week-strip">${wd.map(x => { const k = fmt(x); return `<div class="wd${k === curDk ? ' cur' : ''}${k === tk ? ' today-d' : ''}" onclick="A.day('${k}')"><span class="wdl">${DS[x.getDay()]}</span><span class="wdn">${x.getDate()}</span></div>`; }).join('')}</div></div>`;
+  // Remember what the person was doing so a live update does not move them.
+  const prev = document.querySelector('.cal, .page');
+  const keep = prev && { key: prev.dataset.key, top: prev.scrollTop, left: prev.scrollLeft };
+  const srch = document.activeElement?.id === 'q' ? { s: document.activeElement.selectionStart } : null;
 
-  const dayView = () => {
-    const TH = SLOTS.length * SH;
-    // Manager on a phone: chips to look at one person at a time (or everyone, scrolling sideways).
-    if (isMgr() && state.focus !== 'all' && !staffList.some(s => s.id === state.focus)) state.focus = 'all';
-    const shown = isMgr() && state.focus !== 'all' ? staffList.filter(s => s.id === state.focus) : staffList;
-    const chips = isMgr() && staffList.length > 1 ? `<div class="chips">
-      <button class="chip${state.focus === 'all' ? ' on' : ''}" onclick="A.focus('all')">Todos</button>
-      ${staffList.map(s => `<button class="chip${state.focus === s.id ? ' on' : ''}" onclick="A.focus('${s.id}')"><span class="dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</button>`).join('')}</div>` : '';
-    const tc = `<div class="time-col"><div class="time-hdr"></div>${SLOTS.map(t => `<div class="ts ${t % 60 ? 'hf' : 'hr'}">${t % 60 ? '' : timeLabel(t)}</div>`).join('')}</div>`;
-    const cols = shown.map(st => {
-      const bks = bookings(st.id, curDk);
-      return `<div class="sc">
-        <div class="shd" style="--c:${esc(st.color)}"><div class="sn"><span class="dot" style="background:${esc(st.color)}"></span>${esc(st.name)}</div><div class="sr">${esc(st.role)}</div></div>
-        <div class="sa" style="height:${TH}px">
-          ${SLOTS.map((t, i) => `<div class="slot ${t % 60 ? 'hf' : 'hr'}" style="top:${i * SH}px" onclick="A.slot('${st.id}',${t})"></div>`).join('')}
-          ${bks.map(b => {
-            const s = fromHM(b.start), c = state.clients[b.id];
-            const who = esc(c?.name || b.client || '');
-            const short = b.dur <= STEP;
-            const body = short
-              ? `<b class="cap">${esc(b.service)}</b><span>${timeLabel(s)}${who ? ` · ${who}` : ''}</span>`
-              : `<b class="cap">${esc(b.service)}</b>${who ? `<span class="who">${who}</span>` : ''}<span class="tm">${timeLabel(s)} – ${timeLabel(s + b.dur)}</span>`;
-            return `<div class="bk${short ? ' short' : ''}" style="top:${(s - OPEN) / STEP * SH + 2}px;height:${b.dur / STEP * SH - 4}px;background:${esc(st.color)}" onclick="A.open('${st.id}','${b.id}')">${body}</div>`;
-          }).join('')}
-        </div></div>`;
-    }).join('');
-    return `${chips}<div class="legend">Toca un espacio libre para agendar · Toca una cita para ver los detalles</div>
-      <div class="day-view"><div class="day-inner" style="min-width:${52 + shown.length * 112}px">${tc}${cols}</div></div>`;
-  };
+  const tabs = isMgr()
+    ? [['cal', 'Calendario', ICON.cal], ['cli', 'Clientes', ICON.cli], ['msg', 'Mensajes', ICON.msg], ['more', 'Más', ICON.more]]
+    : [['cal', 'Calendario', ICON.cal]];
+  const tabbar = `<nav class="tabs">${tabs.map(([k, l, i]) => `<button class="tab${state.tab === k ? ' on' : ''}" onclick="A.tab('${k}')">${i}<span>${l}</span></button>`).join('')}</nav>`;
 
-  const weekView = () => {
-    const hRow = `<div class="wvr"><div class="wcn"><span style="font-size:9px;color:#999;text-transform:uppercase">${isMgr() ? 'Equipo' : 'Citas'}</span></div>
-      ${wd.map(x => { const k = fmt(x); return `<div class="whc" style="${k === tk ? 'background:#FFF8EE' : k === curDk ? 'background:#F5EDD8' : ''}"><div style="font-size:8px;color:#999;text-transform:uppercase">${DS[x.getDay()]}</div><div style="font-size:14px;font-weight:700;margin-top:2px">${x.getDate()}</div></div>`; }).join('')}</div>`;
-    const rows = staffList.map(st => `<div class="wvr"><div class="wsc"><span class="dot" style="width:8px;height:8px;background:${esc(st.color)}"></span><div><div style="font-size:11px;font-weight:700">${esc(st.name)}</div><div style="font-size:9px;color:#999">${esc(st.role)}</div></div></div>
-      ${wd.map(x => { const k = fmt(x), n = bookings(st.id, k).length; return `<div class="wdc" style="${k === tk ? 'background:#FFFBF4' : k === curDk ? 'background:#FFF5E8' : ''}" onclick="A.dayView('${k}','${st.id}')"><span class="badge" style="background:${n ? esc(st.color) : '#EEE8DF'};color:${n ? 'white' : '#B0A090'}">${n}</span></div>`; }).join('')}</div>`).join('');
-    return `<div class="week-view"><div class="wg">${hRow}${rows}</div><div style="text-align:center;margin-top:10px;font-size:11px;color:#999">Número de citas por día · Toca un día para abrirlo</div></div>`;
-  };
+  let body;
+  if (state.tab === 'cli') body = clientsPage();
+  else if (state.tab === 'msg') body = messagesPage();
+  else if (state.tab === 'more') body = morePage(staffList);
+  else body = calendarPage(staffList);
 
-  // Live updates redraw the page: keep the scroll position so the schedule does not jump while someone is looking at it.
-  const prev = document.querySelector('.day-view, .week-view');
-  const keep = prev && { cls: prev.className, top: prev.scrollTop, left: prev.scrollLeft };
-  document.getElementById('main').innerHTML = `<div class="app">${hdr}${nav}${state.view === 'day' ? dayView() : weekView()}</div>`;
-  const next = document.querySelector('.day-view, .week-view');
-  if (next && state.view === 'day' && state.scrollToNow) {
+  document.getElementById('main').innerHTML = `<div class="app">${body}${tabbar}</div>`;
+
+  const next = document.querySelector('.cal, .page');
+  if (next && state.tab === 'cal' && state.scrollToNow && state.view !== 'month') {
     state.scrollToNow = false;
     const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
-    next.scrollTop = curDk === tk ? Math.max(0, (Math.min(mins, CLOSE) - 60 - OPEN) / STEP * SH) : 0;
-  } else if (next && keep && keep.cls === next.className) { next.scrollTop = keep.top; next.scrollLeft = keep.left; }
-  // The booking an open window points to was removed (e.g. cancelled by the manager on another device).
+    next.scrollTop = Math.max(0, (Math.min(Math.max(mins, OPEN), CLOSE) - 90 - OPEN) / 60 * zoomPx());
+  } else if (next && keep && keep.key === next.dataset.key) { next.scrollTop = keep.top; next.scrollLeft = keep.left; }
+  if (srch) { const q = document.getElementById('q'); if (q) { q.focus(); q.setSelectionRange(srch.s, srch.s); } }
+  if (state.tab === 'cal') attachGestures();
   if (state.modal && state.modal.id && !findBk(state.modal.sid, state.modal.id)) { state.modal = null; renderModal(); }
 }
+
+const zoomPx = () => state.zoom[state.view] || 52;
+const weekCw = h => Math.max(40, Math.round(40 + (h - 52) * 1.5));
+
+function calendarPage(staffList) {
+  const d = state.date, tk = todayK();
+  const top = `<div class="top">
+      <button class="ibtn" onclick="A.menu()" aria-label="Opciones">${ICON.dots}</button>
+      <button class="ttl" onclick="A.view('month')">${state.view === 'day' ? `${DS[d.getDay()]} ${d.getDate()} de ${MO[d.getMonth()]}` : `${MESES[d.getMonth()]} de ${d.getFullYear()}`} ${ICON.down}</button>
+      <button class="ibtn" onclick="A.newBooking()" aria-label="Nueva cita">${ICON.plus}</button></div>`;
+  const bar = `<div class="bar">
+      <div class="seg">${[['day', 'Día'], ['week', 'Semana'], ['month', 'Mes']].map(([v, l]) => `<button class="${state.view === v ? 'on' : ''}" onclick="A.view('${v}')">${l}</button>`).join('')}</div>
+      <div class="navs"><button class="nbtn" onclick="A.shift(-1)" aria-label="Anterior">‹</button><button class="nbtn" onclick="A.today()">Hoy</button><button class="nbtn" onclick="A.shift(1)" aria-label="Siguiente">›</button></div></div>`;
+  if (isMgr() && state.focus !== 'all' && !staffList.some(s => s.id === state.focus)) state.focus = 'all';
+  const chips = isMgr() && staffList.length > 1 ? `<div class="chips">
+      <button class="chip${state.focus === 'all' ? ' on' : ''}" onclick="A.focus('all')">Todos</button>
+      ${staffList.map(s => `<button class="chip${state.focus === s.id ? ' on' : ''}" onclick="A.focus('${s.id}')"><span class="dot" style="background:${esc(s.color)}"></span>${esc(s.name)}</button>`).join('')}</div>` : '';
+  const shown = isMgr() && state.focus !== 'all' ? staffList.filter(s => s.id === state.focus) : staffList;
+
+  if (state.view === 'month') return top + bar + chips + monthView(shown, tk);
+  // Day view: a strip with the 7 days of the week to jump between days.
+  const strip = state.view === 'day' ? `<div class="strip">${weekDates().map(x => { const k = fmt(x); return `<button class="sd${k === dk() ? ' on' : ''}${k === tk ? ' today' : ''}" onclick="A.day('${k}')"><span>${DL[x.getDay()]}</span><b>${x.getDate()}</b></button>`; }).join('')}</div>` : '';
+
+  // Columns: 7 days (week), or one per person for the manager's day view, or a single column.
+  let cols;
+  if (state.view === 'week') {
+    cols = weekDates().map(x => { const k = fmt(x); return { key: k, date: k, staff: shown, head: `${DL[x.getDay()]} ${x.getDate()}`, today: k === tk, click: `A.dayView('${k}')` }; });
+  } else if (isMgr() && shown.length > 1) {
+    const k = dk();
+    cols = shown.map(s => ({ key: s.id, date: k, staff: [s], head: `<span class="cdot" style="background:${esc(s.color)}"></span>${esc(s.name)}<span class="sub">${esc(s.role || '')}</span>`, today: false, click: `A.focus('${s.id}')` }));
+  } else {
+    const k = dk();
+    cols = [{ key: k, date: k, staff: shown, head: `${DS[d.getDay()]} ${d.getDate()} de ${MO[d.getMonth()]}`, today: k === tk, click: '' }];
+  }
+  return top + bar + chips + strip + timeline(cols, tk);
+}
+
+function timeline(cols, tk) {
+  const h = zoomPx(), week = state.view === 'week';
+  // Zooming in also widens the week columns (scroll sideways), so the details fit.
+  const cw = week ? weekCw(h) : (cols.length > 1 ? 120 : 200);
+  const hours = []; for (let t = OPEN; t < CLOSE; t += 60) hours.push(t);
+  const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+  const hourLabel = t => { const hh = Math.floor(t / 60); return `${hh % 12 || 12} ${hh >= 12 ? 'p.m.' : 'a.m.'}`; };
+  const colHtml = c => {
+    // Put appointments that overlap side by side.
+    const evs = c.staff.flatMap(s => bookings(s.id, c.date).map(b => ({ ...b, st: s, s: fromHM(b.start) }))).sort((a, b) => a.s - b.s || b.dur - a.dur);
+    const lanes = []; let group = [], groupEnd = -1;
+    const flush = () => { const n = Math.max(...group.map(e => e.lane)) + 1; group.forEach(e => e.n = n); group = []; };
+    for (const e of evs) {
+      if (e.s >= groupEnd && group.length) { flush(); lanes.length = 0; }
+      let l = lanes.findIndex(end => end <= e.s); if (l < 0) { l = lanes.length; lanes.push(0); }
+      lanes[l] = e.s + e.dur; e.lane = l; group.push(e); groupEnd = Math.max(groupEnd, e.s + e.dur);
+    }
+    if (group.length) flush();
+    const past = c.date < tk;
+    return `<div class="col${past ? ' past' : ''}" onclick="A.tapCol(event,'${c.date}','${c.staff.length === 1 ? c.staff[0].id : ''}')">
+      ${evs.map(e => {
+        const px = e.dur / 60 * h, cl = state.clients[e.id], who = esc(cl?.name || e.client || '');
+        const w = 100 / e.n, tiny = px < 30;
+        const lines = [`<b class="cap">${esc(e.service)}</b>`];
+        if (px >= 34 && who) lines.push(`<span>${who}</span>`);
+        if (px >= 50) lines.push(`<span>${timeLabel(e.s)}${week && cw < 90 ? '' : ` – ${timeLabel(e.s + e.dur)}`}</span>`);
+        if (!week && px >= 70 && state.focus === 'all' && isMgr() && c.staff.length > 1) lines.push(`<span>${esc(e.st.name)}</span>`);
+        return `<div class="ev${tiny ? ' tiny' : ''}" style="top:calc(var(--h) * ${(e.s - OPEN) / 60} + 1px);height:calc(var(--h) * ${e.dur / 60} - 2px);left:calc(${e.lane * w}% + 1px);width:calc(${w}% - 2px);right:auto;background:${esc(e.st.color)}"
+          onclick="event.stopPropagation();A.open('${e.st.id}','${e.id}')">${lines.join('')}</div>`;
+      }).join('')}
+      ${c.date === tk && nowMin >= OPEN && nowMin <= CLOSE ? `<div class="now" style="top:calc(var(--h) * ${(nowMin - OPEN) / 60})"></div>` : ''}
+    </div>`;
+  };
+  return `<div class="calwrap"><div class="cal ${week ? 'week' : 'day'}${week && cw >= 90 ? ' roomy' : ''}" data-key="${state.view}" style="--h:${h}px;--cw:${cw}px">
+    <div class="chead"><div class="cgut"></div>${cols.map(c => `<div class="ch${c.today ? ' today' : ''}" ${c.click ? `onclick="${c.click}"` : ''}>${c.head}</div>`).join('')}</div>
+    <div class="cbody">
+      <div class="tg">${hours.map(t => `<div class="tl"><span>${t === OPEN ? '' : hourLabel(t)}</span></div>`).join('')}</div>
+      ${cols.map(c => `<div style="flex:1;min-width:var(--cw);display:flex;height:calc(var(--h) * ${(CLOSE - OPEN) / 60})">${colHtml(c)}</div>`).join('')}
+    </div>
+  </div>
+    <div class="zhint"><button onclick="A.zoomBy(0.8)" aria-label="Alejar">−</button><button onclick="A.zoomBy(1.25)" aria-label="Acercar">+</button></div></div>`;
+}
+
+function monthView(shown, tk) {
+  const d = state.date, first = new Date(d.getFullYear(), d.getMonth(), 1);
+  const start = new Date(first); start.setDate(1 - first.getDay());
+  const cells = Array.from({ length: 42 }, (_, i) => { const x = new Date(start); x.setDate(start.getDate() + i); return x; });
+  const rows = cells[35].getMonth() === d.getMonth() ? 42 : 35;
+  return `<div class="cal" data-key="month"><div class="mon">
+    <div class="mhd">${DS.map(x => `<div>${x}</div>`).join('')}</div>
+    <div class="mgrid">${cells.slice(0, rows).map(x => {
+      const k = fmt(x), evs = shown.flatMap(s => bookings(s.id, k).map(b => ({ ...b, st: s }))).sort((a, b) => a.start.localeCompare(b.start));
+      return `<div class="mc${x.getMonth() !== d.getMonth() ? ' out' : ''}${k === tk ? ' today' : ''}" onclick="A.dayView('${k}')">
+        <div class="mn">${x.getDate()}</div>
+        ${evs.slice(0, 3).map(e => `<div class="mev" style="background:${esc(e.st.color)}">${(m => `${Math.floor(m / 60) % 12 || 12}${m % 60 ? ':' + pad(m % 60) : ''}${m >= 720 ? 'p' : 'a'}`)(fromHM(e.start))} ${esc(e.service)}</div>`).join('')}
+        ${evs.length > 3 ? `<div class="mmore">+${evs.length - 3} más</div>` : ''}</div>`;
+    }).join('')}</div></div></div>`;
+}
+
+// Manager: one entry per phone number, with every appointment of that client.
+function clientIndex() {
+  const map = new Map();
+  for (const b of allBookings()) {
+    const c = state.clients[b.id]; if (!c?.phone) continue;
+    const e = map.get(c.phone) || { phone: c.phone, name: c.name, consent: c.consent, list: [] };
+    e.list.push(b);
+    if ((c.createdAt || 0) >= (e.at || 0)) { e.name = c.name; e.consent = c.consent; e.at = c.createdAt || 0; }
+    map.set(c.phone, e);
+  }
+  const now = Date.now();
+  return [...map.values()].map(e => {
+    e.list.sort((a, b) => startMs(a) - startMs(b));
+    e.next = e.list.find(b => startMs(b) >= now); e.last = [...e.list].reverse().find(b => startMs(b) < now);
+    return e;
+  }).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+}
+const initials = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+
+function clientsPage() {
+  const q = state.q.trim().toLowerCase(), qd = q.replace(/\D/g, '');
+  const all = clientIndex();
+  const list = all.filter(e => !q || e.name.toLowerCase().includes(q) || (qd && e.phone.includes(qd)));
+  return `<div class="page" data-key="cli"><div class="ptitle">Clientes</div>
+    <div class="psub">${all.length} clienta${all.length === 1 ? '' : 's'} · toca una para ver sus citas, llamarla o agendarle otra.</div>
+    <input class="srch" id="q" type="search" placeholder="Buscar por nombre o teléfono" value="${esc(state.q)}" oninput="A.search(this.value)" autocomplete="off">
+    ${list.length ? `<div class="box">${list.map(e => `<div class="li" onclick="A.client('${esc(e.phone)}')">
+        <div class="av">${esc(initials(e.name))}</div>
+        <div class="lmain"><div class="ln">${esc(e.name)}</div><div class="ls">${esc(showPhone(e.phone))} · ${e.list.length} cita${e.list.length === 1 ? '' : 's'}</div></div>
+        <div class="lr">${e.next ? `Próxima<br><b style="color:#1E1612">${e.next.date.slice(8)}/${e.next.date.slice(5, 7)}</b>` : e.last ? `Última<br>${e.last.date.slice(8)}/${e.last.date.slice(5, 7)}` : ''}</div></div>`).join('')}</div>`
+      : `<div class="empty">${q ? 'Ninguna clienta coincide con la búsqueda.' : 'Todavía no hay clientas. Aparecen aquí al agendar citas.'}</div>`}
+  </div>`;
+}
+
+function messagesPage() {
+  const now = Date.now(), all = allBookings();
+  const upcoming = all.filter(b => startMs(b) >= now).sort((a, b) => startMs(a) - startMs(b));
+  const past = all.filter(b => startMs(b) < now && now - startMs(b) < 30 * 86400e3).sort((a, b) => startMs(b) - startMs(a));
+  const list = state.msgTab === 'past' ? past : upcoming;
+  const infos = list.map(b => ({ b, r: reminderInfo(b) }));
+  const count = cls => infos.filter(x => x.r.cls === cls).length;
+  const row = ({ b, r }) => {
+    const st = state.staff[b.sid], c = state.clients[b.id];
+    const sub = r.text === 'Enviado' ? `Enviado ${shortWhen(r.when)}` : r.future ? `Se enviará ${shortWhen(r.when)}` : (r.detail || '');
+    return `<div class="li" onclick="A.open('${b.sid}','${b.id}')">
+      <span class="dot" style="width:10px;height:10px;background:${esc(st?.color || '#999')}"></span>
+      <div class="lmain"><div class="ln">${esc(c?.name || b.client || '—')}</div>
+        <div class="ls"><span class="cap">${esc(b.service)}</span> · ${DS[new Date(b.date + 'T12:00').getDay()]} ${+b.date.slice(8)} ${MO[+b.date.slice(5, 7) - 1].slice(0, 3)} · ${timeLabel(fromHM(b.start))} · ${esc(st?.name || '')}</div>
+        ${sub ? `<div class="ls" style="white-space:normal">${esc(sub)}</div>` : ''}</div>
+      <span class="pill ${r.cls}">${r.text}</span></div>`;
+  };
+  return `<div class="page" data-key="msg-${state.msgTab}"><div class="ptitle">Mensajes</div>
+    <div class="psub">Recordatorios de WhatsApp de cada cita. Se envían solos entre 1 y 24 horas antes, una sola vez, y solo si la clienta dio permiso.</div>
+    <div class="seg wide"><button class="${state.msgTab !== 'past' ? 'on' : ''}" onclick="A.msgTab('next')">Próximas (${upcoming.length})</button><button class="${state.msgTab === 'past' ? 'on' : ''}" onclick="A.msgTab('past')">Pasadas · 30 días (${past.length})</button></div>
+    <div class="stats">
+      <div class="stat"><b style="color:#2E6B34">${count('p-ok')}</b><span>Enviados</span></div>
+      <div class="stat"><b>${count('p-wait') + count('p-soon')}</b><span>Por enviar</span></div>
+      <div class="stat"><b style="color:#A03E3E">${count('p-bad')}</b><span>Problemas</span></div>
+      <div class="stat"><b style="color:#777">${count('p-off')}</b><span>Sin enviar</span></div></div>
+    ${infos.length ? `<div class="box">${infos.map(row).join('')}</div>` : `<div class="empty">No hay citas ${state.msgTab === 'past' ? 'en los últimos 30 días' : 'próximas'}.</div>`}
+  </div>`;
+}
+
+function morePage(staffList) {
+  const days = Math.ceil((new Date(WA_KEY_EXPIRES + 'T12:00') - new Date()) / 86400e3);
+  const wk = weekDates().map(fmt);
+  const per = staffList.map(s => ({ s, n: wk.reduce((t, k) => t + bookings(s.id, k).length, 0) }));
+  const today = allBookings().filter(b => b.date === todayK()).length;
+  const errors = allBookings().filter(b => state.reminders[b.id]?.status === 'error' && startMs(b) > Date.now() - 7 * 86400e3).length;
+  return `<div class="page" data-key="more"><div class="ptitle">Más</div>
+    <div class="psub">Manager · ${esc(state.me?.name || '')}</div>
+    ${days <= 21 ? `<div class="warn${days <= 7 ? ' bad' : ''}"><b>La llave de WhatsApp vence ${days > 0 ? `en ${days} día${days === 1 ? '' : 's'}` : 'hoy o ya venció'}</b> (${longDate(WA_KEY_EXPIRES)}). Si vence, los recordatorios dejan de enviarse. Sigue la GUIA, parte E.</div>` : ''}
+    ${errors ? `<div class="warn bad"><b>${errors} recordatorio${errors === 1 ? '' : 's'} con error</b> en los últimos 7 días. Revísalos en Mensajes.</div>` : ''}
+    <div class="grp">Agenda</div>
+    <div class="box">
+      <div class="li" onclick="A.team()"><div class="av">👥</div><div class="lmain"><div class="ln">Equipo y PINs</div><div class="ls">Agregar o desactivar trabajadoras, cambiar PINs, managers</div></div><span class="lr">›</span></div>
+      <div class="li" onclick="A.newBooking()"><div class="av">＋</div><div class="lmain"><div class="ln">Agendar cita</div><div class="ls">Para cualquier trabajadora</div></div><span class="lr">›</span></div>
+      <div class="li" onclick="A.tab('cal');A.today()"><div class="av">📅</div><div class="lmain"><div class="ln">Ir a hoy</div><div class="ls">${today} cita${today === 1 ? '' : 's'} hoy</div></div><span class="lr">›</span></div>
+    </div>
+    <div class="grp">Esta semana</div>
+    <div class="box">${per.map(({ s, n }) => `<div class="li" onclick="A.tab('cal');A.focus('${s.id}');A.view('week')"><span class="dot" style="width:12px;height:12px;background:${esc(s.color)}"></span><div class="lmain"><div class="ln">${esc(s.name)}</div><div class="ls">${esc(s.role || '')}</div></div><span class="lr"><b style="color:#1E1612;font-size:15px">${n}</b> cita${n === 1 ? '' : 's'}</span></div>`).join('') || '<div class="empty">Sin trabajadoras activas.</div>'}</div>
+    <div class="grp">Cuenta</div>
+    <div class="box"><div class="li" onclick="A.logout()"><div class="av">↩</div><div class="lmain"><div class="ln">Salir</div><div class="ls">Cerrar sesión en este dispositivo</div></div></div></div>
+  </div>`;
+}
+
+// Pinch (two fingers) or Ctrl/trackpad zoom on the calendar changes the hour height; swipe sideways changes week/month.
+function attachGestures() {
+  const el = document.querySelector('.cal'); if (!el || el._g) return; el._g = true;
+  let pinch = null, swipe = null;
+  const setH = px => { const h = state.zoom[state.view] = Math.round(Math.min(240, Math.max(28, px))); el.style.setProperty('--h', h + 'px'); if (state.view === 'week') el.style.setProperty('--cw', weekCw(h) + 'px'); };
+  el.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      const [a, b] = e.touches; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), h: zoomPx(), y: (a.clientY + b.clientY) / 2, top: el.scrollTop }; swipe = null;
+    } else if (e.touches.length === 1) swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), left: el.scrollLeft };
+  }, { passive: true });
+  el.addEventListener('touchmove', e => {
+    if (pinch && e.touches.length === 2) {
+      e.preventDefault();
+      const [a, b] = e.touches, d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      const r = el.getBoundingClientRect(), anchor = pinch.y - r.top;
+      const old = zoomPx(); setH(pinch.h * d / pinch.d);
+      el.scrollTop = (el.scrollTop + anchor) * zoomPx() / old - anchor;
+    }
+  }, { passive: false });
+  el.addEventListener('touchend', e => {
+    if (pinch && e.touches.length < 2) { pinch = null; render(); return; }
+    if (swipe && state.view !== 'day' && e.changedTouches.length === 1) {
+      const t = e.changedTouches[0], dx = t.clientX - swipe.x, dy = t.clientY - swipe.y;
+      if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && Date.now() - swipe.t < 600 && el.scrollLeft === swipe.left) A.shift(dx < 0 ? 1 : -1);
+    }
+    swipe = null;
+  });
+  el.addEventListener('wheel', e => {
+    if (!e.ctrlKey || state.view === 'month') return;
+    e.preventDefault(); setH(zoomPx() * (e.deltaY < 0 ? 1.08 : 0.92));
+    clearTimeout(el._wt); el._wt = setTimeout(render, 200);
+  }, { passive: false });
+}
+// Stop iOS Safari from zooming the whole page when pinching the calendar.
+document.addEventListener('gesturestart', e => { if (e.target.closest && e.target.closest('.cal')) e.preventDefault(); });
 
 // ---------- Windows (rendered apart from the schedule so live updates never wipe what someone is typing) ----------
 function renderModal() {
@@ -613,12 +902,34 @@ function renderModal() {
       <div class="kv"><span>Clienta</span><span><b>${client ? esc(client) : '—'}</b></span></div>
       <div class="kv"><span>Atiende</span><span>${esc(st?.name || '')}</span></div>
       ${c ? `<div class="kv"><span>Teléfono</span><span><a href="tel:${esc(c.phone)}">${esc(showPhone(c.phone))}</a></span></div>
-             <div class="kv"><span>Recordatorio WhatsApp</span><span>${c.consent ? 'Sí' : 'No'}</span></div>`
+             ${isMgr() ? (() => { const r = reminderInfo({ ...b, sid: m.sid }); return `<div class="kv"><span>Recordatorio WhatsApp</span><span><span class="pill ${r.cls}">${r.text}</span></span></div>${r.when ? `<div class="note" style="margin-top:2px;text-align:right">${r.future ? 'Se enviará' : 'Enviado'} ${esc(shortWhen(r.when))}</div>` : r.detail ? `<div class="note" style="margin-top:2px;text-align:right">${esc(r.detail)}</div>` : ''}`; })()
+                     : `<div class="kv"><span>Recordatorio WhatsApp</span><span>${c.consent ? 'Sí' : 'No'}</span></div>`}`
           : `<div class="note">El teléfono de la clienta solo lo ve el manager.</div>`}
       <div class="kv"><span>Agendada por</span><span>${b.createdByRole === 'manager' ? 'Manager' : esc(st?.name || 'Trabajador')}</span></div>
       ${isMgr() ? `<div class="br"><button class="bd" onclick="A.askCancel('${m.sid}','${m.id}')">Cancelar cita</button><button class="bc" onclick="A.edit('${m.sid}','${m.id}')">Editar</button></div>
                   <div class="br" style="margin-top:7px"><button class="bx" onclick="A.close()">Cerrar</button></div>`
                 : `<div class="note">Solo el manager puede cambiar o cancelar citas.</div><div class="br"><button class="bx" onclick="A.close()">Cerrar</button></div>`}`);
+    return;
+  }
+
+  if (m.type === 'menu') {
+    const name = isMgr() ? (state.me?.name || 'Manager') : (visibleStaff()[0]?.name || '');
+    box.innerHTML = wrap(`<div class="mt">${esc(name)}</div><div class="ms">${isMgr() ? 'Manager' : 'Tu agenda'}</div>
+      ${isMgr() ? `<div class="br" style="margin-top:6px"><button class="bx" onclick="A.close();A.team()">Equipo y PINs</button></div>` : ''}
+      <div class="br" style="margin-top:7px"><button class="bx" onclick="A.close();A.logout()">Salir</button></div>
+      <div class="br" style="margin-top:7px"><button class="bc" onclick="A.close()">Cerrar</button></div>`);
+    return;
+  }
+
+  if (m.type === 'client') {
+    const e = clientIndex().find(x => x.phone === m.phone);
+    if (!e) { state.modal = null; box.innerHTML = ''; return; }
+    const wa = e.phone.replace(/\D/g, '');
+    box.innerHTML = wrap(`<div class="mt">${esc(e.name)}</div><div class="ms">${esc(showPhone(e.phone))} · WhatsApp: ${e.consent ? 'acepta recordatorios' : 'sin permiso'}</div>
+      <div class="acts"><a href="tel:${esc(e.phone)}">Llamar</a><a href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a></div>
+      <div class="sec">Citas (${e.list.length})</div>
+      ${[...e.list].reverse().map(b => { const s2 = state.staff[b.sid]; return `<div class="kv" style="cursor:pointer" onclick="A.open('${b.sid}','${b.id}')"><span><span class="dot" style="background:${esc(s2?.color || '#999')};margin-right:6px"></span>${+b.date.slice(8)} ${MO[+b.date.slice(5, 7) - 1].slice(0, 3)} ${b.date.slice(0, 4)} · ${timeLabel(fromHM(b.start))}</span><span class="cap">${esc(b.service)}</span></div>`; }).join('')}
+      <div class="br"><button class="bx" onclick="A.close()">Cerrar</button><button class="bc" onclick="A.newBooking({ name: ${esc(JSON.stringify(e.name))}, phone: '${esc(e.phone)}', consent: ${!!e.consent} })">Agendar cita</button></div>`, true);
     return;
   }
 
@@ -631,10 +942,13 @@ function renderModal() {
   }
 
   if (m.type === 'form') {
-    const b = m.id ? findBk(m.sid, m.id) : null, c = m.id ? (state.clients[m.id] || {}) : {};
+    const b = m.id ? findBk(m.sid, m.id) : null, c = m.id ? (state.clients[m.id] || {}) : (m.prefill || {});
     const date = b ? b.date : m.date, start = b ? fromHM(b.start) : m.start, dur = b ? b.dur : 60;
     const durOpts = DURS.includes(dur) ? DURS : [...DURS, dur].sort((x, y) => x - y);
-    box.innerHTML = wrap(`<div class="mt">${m.id ? 'Editar cita' : 'Agendar cita'}</div><div class="ms">${esc(st?.name)} · ${esc(st?.role)}</div>
+    const picker = m.pickStaff && !m.id ? `<label class="ml" for="f_staff">Atiende</label>
+      <select class="fi" id="f_staff">${visibleStaff().map(s => `<option value="${s.id}"${s.id === m.sid ? ' selected' : ''}>${esc(s.name)}${s.role ? ' · ' + esc(s.role) : ''}</option>`).join('')}</select>` : '';
+    box.innerHTML = wrap(`<div class="mt">${m.id ? 'Editar cita' : 'Agendar cita'}</div><div class="ms">${picker ? 'Elige quién atiende, la fecha y la hora' : `${esc(st?.name)} · ${esc(st?.role)}`}</div>
+      ${picker}
       <div class="row2">
         <div><label class="ml" for="f_date">Fecha</label><input class="fi" id="f_date" type="date" value="${date}"></div>
         <div><label class="ml" for="f_start">Hora</label><select class="fi" id="f_start">${SLOTS.map(t => `<option value="${t}"${t === start ? ' selected' : ''}>${timeLabel(t)}</option>`).join('')}</select></div>
