@@ -1,0 +1,124 @@
+{
+  "rules": {
+    "roles": {
+      ".read": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'manager'",
+      ".write": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'manager'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".validate": "$uid.matches(/^[A-Za-z0-9_-]{1,64}$/) && ((newData.child('role').val() === 'manager' && newData.child('name').isString() && newData.child('name').val().length > 0) || (newData.child('role').val() === 'staff' && newData.child('staffId').val() === $uid))",
+        "role": {
+          ".validate": "newData.isString()"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "staffId": {
+          ".validate": "newData.isString()"
+        },
+        "pinSetAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "staff": {
+      ".read": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'manager'",
+      ".write": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'manager'",
+      "$sid": {
+        ".read": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'staff' && auth.uid === $sid",
+        ".validate": "newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('color').isString()"
+      }
+    },
+    "agenda": {
+      ".read": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'manager'",
+      ".write": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'manager'",
+      "$sid": {
+        ".indexOn": [
+          "date"
+        ],
+        ".read": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'staff' && auth.uid === $sid",
+        "$bid": {
+          ".write": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'staff' && auth.uid === $sid && !data.exists() && newData.exists() && newData.child('createdBy').val() === auth.uid && newData.child('createdByRole').val() === 'staff'",
+          ".validate": "newData.hasChildren(['date', 'start', 'dur', 'service', 'createdBy', 'createdByRole', 'createdAt'])",
+          "date": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+          },
+          "start": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{2}:[0-9]{2}$/)"
+          },
+          "dur": {
+            ".validate": "newData.isNumber() && newData.val() >= 15 && newData.val() <= 720"
+          },
+          "service": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+          },
+          "createdBy": {
+            ".validate": "newData.isString()"
+          },
+          "createdByRole": {
+            ".validate": "newData.val() === 'manager' || newData.val() === 'staff'"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "client": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "clients": {
+      ".read": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'manager'",
+      ".write": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'manager'",
+      "$bid": {
+        ".read": "auth != null && data.child('createdBy').val() === auth.uid",
+        ".write": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'staff' && !data.exists() && newData.exists() && newData.child('createdBy').val() === auth.uid && newData.child('staffId').val() === auth.uid && newData.parent().parent().child('agenda').child(auth.uid).child($bid).child('createdBy').val() === auth.uid",
+        ".validate": "newData.hasChildren(['name', 'phone', 'consent', 'staffId', 'createdBy', 'createdAt'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
+        },
+        "phone": {
+          ".validate": "newData.isString() && newData.val().matches(/^\\+[1-9][0-9]{7,14}$/)"
+        },
+        "consent": {
+          ".validate": "newData.isBoolean()"
+        },
+        "staffId": {
+          ".validate": "newData.isString()"
+        },
+        "createdBy": {
+          ".validate": "newData.isString()"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "reminders": {
+      ".read": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'manager'",
+      ".write": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'manager'"
+    },
+    "reminderGuard": {
+      ".read": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'manager'",
+      ".write": false
+    },
+    "reminderCount": {
+      ".read": "auth != null && root.child('roles').child(auth.uid).child('role').val() === 'manager'",
+      ".write": false
+    }
+  }
+}
